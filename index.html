@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prank Call Archive</title>
+  <meta name="description" content="A curated archive of prank phone calls. Voices anonymized. Performance art." />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0a0a;
+      color: #e5e5e5;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p.sub {
+      color: #a3a3a3;
+      max-width: 600px;
+    }
+
+    input {
+      margin-top: 16px;
+      padding: 10px;
+      width: 100%;
+      max-width: 400px;
+      background: #111;
+      border: 1px solid #262626;
+      color: #e5e5e5;
+      border-radius: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 6px 0;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #a3a3a3;
+      margin-bottom: 10px;
+    }
+
+    audio {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      background: #1f1f1f;
+      border-radius: 999px;
+      color: #d4d4d4;
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 0.75rem;
+      color: #737373;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Prank Call Archive</h1>
+      <p class="sub">
+        A curated archive of prank phone calls. Voices anonymized. No personal information shared.
+      </p>
+      <input id="search" placeholder="Search calls…" />
+    </header>
+
+    <main class="grid" id="callGrid"></main>
+
+    <footer>
+      Disclaimer: This content is presented as performance art. Identifying details have been removed or altered.
+    </footer>
+  </div>
+
+  <script>
+    const calls = Array.from({ length: 500 }).map((_, i) => ({
+      id: i + 1,
+      title: `Prank Call #${i + 1}`,
+      description: "A brief setup and what made this call memorable.",
+      audioUrl: `audio/prank-call-${String(i + 1).padStart(3, "0")}.mp3`,
+      tags: ["confused", "awkward"]
+    }));
+
+    const grid = document.getElementById("callGrid");
+    const search = document.getElementById("search");
+
+    function render(list) {
+      grid.innerHTML = "";
+      list.forEach(call => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h2>${call.title}</h2>
+          <p>${call.description}</p>
+          <audio controls preload="none">
+            <source src="${call.audioUrl}" type="audio/mpeg">
+          </audio>
+          <div class="tags">
+            ${call.tags.map(t => `<span class="tag">#${t}</span>`).join("")}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    search.addEventListener("input", e => {
+      const q = e.target.value.toLowerCase();
+      render(calls.filter(c => c.title.toLowerCase().includes(q)));
+    });
+
+    render(calls);
+  </script>
+</body>
+</html>
